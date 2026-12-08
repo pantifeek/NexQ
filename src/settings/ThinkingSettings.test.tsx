@@ -128,6 +128,12 @@ describe("ThinkingSettings", () => {
       top_p: 0.9,
       nexq_open_webui_native: true,
     });
+    await openAdvanced(user);
+    const activeJson = jsonBox().value;
+    fireEvent.change(jsonBox(), { target: { value: '{"unfinished":' } });
+    expect(toggle).toBeChecked();
+    expect(toggle).toBeDisabled();
+    fireEvent.change(jsonBox(), { target: { value: activeJson } });
     await user.click(toggle);
     expect(toggle).not.toBeChecked();
     expect(JSON.parse(useConfigStore.getState().llmExtraRequestJson.custom)).toEqual({ top_p: 0.9 });

@@ -39,8 +39,8 @@ export function ThinkingSettings({ provider }: { provider: LLMProviderType }) {
 
   if (!supportsThinking(provider)) return null;
   const showJson = supportsExtraJson(provider);
-  const customOptions: Record<string, unknown> = provider === "custom" && !draftError && draft.trim()
-    ? JSON.parse(draft)
+  const customOptions: Record<string, unknown> = provider === "custom" && savedJson.trim() && extraJsonError(savedJson) === null
+    ? JSON.parse(savedJson)
     : {};
   const nativeMode = customOptions.nexq_open_webui_native === true;
 
