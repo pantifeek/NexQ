@@ -12,6 +12,10 @@ use super::provider::{
 use super::stream_parser::{LineBuffer, NDJSONParser, SSEParser};
 use super::thinking::{self, RequestOptions, ThinkingSetting};
 
+#[path = "open_webui.rs"]
+mod open_webui;
+pub(crate) use open_webui::close_native_meeting;
+
 #[derive(Debug, Clone, Serialize, Deserialize)]
 pub enum CustomAuthType {
     None,
@@ -150,7 +154,7 @@ impl CustomClient {
         params: &GenerationParams,
     ) -> Result<reqwest::Response, LLMError> {
         let setting = thinking::resolve(params, self.options.thinking);
-        let extra = self.options.extra_request();
+        let extra = open_webui::generic_options(self.options.extra_request());
         let first = match self
             .attempt("/chat/completions", "custom", model, params, setting, |with_thinking| {
                 chat_completions_body(msgs, model, params, setting, extra.as_ref(), with_thinking)
@@ -347,7 +351,8 @@ impl LLMProvider for CustomClient {
     /// chat uses its searched package.
     async fn tool_completion(&self, req: &super::tool_calls::ToolRequest) -> Result<super::tool_calls::ToolTurn, LLMError> {
         use super::tool_calls as tc;
-        let body = tc::openai_request(req, self.options.extra_request().as_ref());
+        let extra = open_webui::generic_options(self.options.extra_request());
+        let body = tc::openai_request(req, extra.as_ref());
         let request = self.apply_auth(self.client.post(format!("{}/chat/completions", self.config.base_url)));
         let (status, text) = tc::send_json(request, &body, &tc::cancel_params(req)).await?;
         tc::finish("Custom endpoint", status, &text, tc::openai_turn)
@@ -467,6 +472,31 @@ impl LLMProvider for CustomClient {
                 })
             })
             .collect();
+
+        if let Some(meeting_id) = params.live_meeting_id.as_deref() {
+            let extra = self.options.extra_request();
+            if open_webui::enabled(extra.as_ref()) {
+                let result = open_webui::complete(self, meeting_id, model, msgs, &params, extra).await;
+                match result {
+                    Ok(answer) => {
+                        check_cancelled(&params)?;
+                        emit_token(&app_handle, &params, &answer, sink.as_ref());
+                        let stats = CompletionStats {
+                            latency_ms: start.elapsed().as_millis() as u64,
+                            ..Default::default()
+                        };
+                        emit_end(&app_handle, &params, stats.total_tokens, stats.latency_ms);
+                        return Ok(stats);
+                    }
+                    Err(error) => {
+                        if !matches!(&error, LLMError::Cancelled) {
+                            emit_error(&app_handle, &params, &error.to_string());
+                        }
+                        return Err(error);
+                    }
+                }
+            }
+        }
 
         // NOTE: llm_stream_start is emitted by IntelligenceEngine::generate_assist()
         // with the correct mode. Do NOT emit it here — it would overwrite the mode.

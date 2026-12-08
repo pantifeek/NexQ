@@ -266,6 +266,11 @@
     }
   },
   "thinking": {
+    "openWebUiNative": {
+      "label": "Open WebUI Native",
+      "description": "Utilise une conversation Open WebUI par réunion et exécute les outils sur le serveur.",
+      "help": "Une clé d’API personnelle et une URL de base se terminant par /api ou /api/v1 sont nécessaires. Open WebUI enregistre les requêtes et les réponses de la réunion."
+    },
     "label": "Réflexion",
     "description": "Désactivé, les réponses arrivent plus vite. Tous les modèles ne le prennent pas en charge ; NexQ bascule automatiquement.",
     "help": "Permet à un modèle de raisonnement de réfléchir avant de répondre. Plus de réflexion peut donner de meilleures réponses, mais prend plus de temps et coûte plus cher.",

@@ -303,6 +303,14 @@ The Custom provider talks to any service that follows the OpenAI API, not only l
 
 The same steps work for other OpenAI-compatible services: use the base URL from the service's documentation. If you would rather use one key for many models, choose the **OpenRouter** provider instead of Custom.
 
+### Open WebUI Native tools in live meetings
+
+1. Choose **Custom**, set the Base URL to your Open WebUI instance ending in `/api/v1` (or `/api`), and configure your personal Open WebUI API key. Load and activate the model you use in Open WebUI.
+2. Turn on **Open WebUI Native** under the model settings. If the server tool must be selected explicitly, open **Advanced: extra request JSON** and add `"nexq_open_webui_tool_ids": ["server:knowledge-api"]` as an object field. Use your own Open WebUI tool ID and keep `"nexq_open_webui_native": true`. These two fields configure NexQ locally.
+3. Start a meeting and use **Ask** or **Assist**. Open WebUI runs its workspace tools and NexQ shows the saved final answer. A second request during the same live meeting reuses the chat and recent completed turns. A different meeting, server, model or credential starts a separate chat.
+
+Your Open WebUI account must have access to the model, chat API and tool. OAuth-protected tools use the account's Open WebUI OAuth session. Open WebUI saves the meeting prompts sent for live answers and its replies. The remote chat stays available in Open WebUI after the meeting. Background notes and saved-meeting summaries use their usual completion paths. See [Open WebUI server-side tool calling](https://docs.openwebui.com/reference/server-side-tool-calling/).
+
 ## Tips
 
 - **Mix and match providers.** You can use different STT providers for "You" and "Them" channels, and a different LLM provider for AI assistance. For example: Web Speech API for mic, Deepgram for system audio, and Ollama for LLM.

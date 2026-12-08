@@ -266,6 +266,11 @@
     }
   },
   "thinking": {
+    "openWebUiNative": {
+      "label": "Open WebUI Native",
+      "description": "Einen Open WebUI-Chat pro Meeting verwenden und Werkzeuge auf dem Server ausführen.",
+      "help": "Ein persönlicher API-Schlüssel und eine Basis-URL mit /api oder /api/v1 am Ende sind erforderlich. Open WebUI speichert die Anfragen und Antworten während des Meetings."
+    },
     "label": "Denken",
     "description": "Aus antwortet schneller. Nicht jedes Modell unterstützt es, NexQ passt die Einstellung dann automatisch an.",
     "help": "Lässt ein Schlussfolgerungsmodell vor dem Antworten nachdenken. Mehr Denken kann bessere Antworten liefern, dauert aber länger und kostet mehr.",

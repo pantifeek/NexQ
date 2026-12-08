@@ -266,6 +266,11 @@
     }
   },
   "thinking": {
+    "openWebUiNative": {
+      "label": "Open WebUI Native",
+      "description": "每场会议使用一个 Open WebUI 聊天，由服务器运行工具。",
+      "help": "需要个人 API 密钥，以及以 /api 或 /api/v1 结尾的基础 URL。Open WebUI 会保存会议中的请求和回复。"
+    },
     "label": "思考",
     "description": "关闭时回答更快。并非每个模型都支持；NexQ 会自动回退。",
     "help": "让推理模型在回答前先思考。思考得越多，回答可能越好，但耗时更长、费用更高。",

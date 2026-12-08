@@ -28,6 +28,9 @@ pub struct GenerationParams {
     /// Identifies this stream. Echoed in every `llm_stream_*` payload so listeners
     /// only react to their own request.
     pub request_id: Option<String>,
+    /// Stable local meeting identity for providers with a saved live conversation.
+    #[serde(skip)]
+    pub live_meeting_id: Option<String>,
     /// When true, tokens go only to the caller's `TokenSink` and no `llm_stream_*`
     /// event is emitted (used by internal callers such as LLM translation).
     pub silent: bool,
@@ -65,6 +68,7 @@ impl Default for GenerationParams {
             cache_name: None,
             enable_web_search: false,
             request_id: None,
+            live_meeting_id: None,
             silent: false,
             cancel: None,
             thinking: ThinkingSetting::Auto,

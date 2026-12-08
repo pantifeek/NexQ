@@ -10,7 +10,7 @@ import {
   supportsThinking,
 } from "../lib/llmRequestOptions";
 import { useT } from "../i18n";
-import { Select, SettingRow, Tooltip } from "../ui";
+import { Select, SettingRow, Switch, Tooltip } from "../ui";
 import { SettingsSection } from "./SettingsSection";
 
 /**
@@ -39,6 +39,10 @@ export function ThinkingSettings({ provider }: { provider: LLMProviderType }) {
 
   if (!supportsThinking(provider)) return null;
   const showJson = supportsExtraJson(provider);
+  const customOptions: Record<string, unknown> = provider === "custom" && !draftError && draft.trim()
+    ? JSON.parse(draft)
+    : {};
+  const nativeMode = customOptions.nexq_open_webui_native === true;
 
   return (
     <SettingsSection>
@@ -55,6 +59,28 @@ export function ThinkingSettings({ provider }: { provider: LLMProviderType }) {
           options={THINKING_OPTIONS.map((o) => ({ value: o.value, label: t(`thinking.options.${o.value}`) }))}
         />
       </SettingRow>
+
+      {provider === "custom" && (
+        <SettingRow
+          label={t("thinking.openWebUiNative.label")}
+          description={t("thinking.openWebUiNative.description")}
+          help={{ body: t("thinking.openWebUiNative.help"), defaultValue: t("thinking.options.off") }}
+        >
+          <Switch
+            aria-label={t("thinking.openWebUiNative.label")}
+            checked={nativeMode}
+            disabled={draftError !== null}
+            onChange={(checked) => {
+              const next = { ...customOptions };
+              if (checked) next.nexq_open_webui_native = true;
+              else delete next.nexq_open_webui_native;
+              const value = Object.keys(next).length ? JSON.stringify(next, null, 2) : "";
+              setDraft(value);
+              setExtraJson(provider, value);
+            }}
+          />
+        </SettingRow>
+      )}
 
       {showJson && (
         <div>

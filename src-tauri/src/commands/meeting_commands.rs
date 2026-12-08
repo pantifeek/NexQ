@@ -869,6 +869,7 @@ pub async fn end_meeting(
     state: State<'_, AppState>,
     app: AppHandle,
 ) -> Result<(), UserError> {
+    crate::llm::custom::close_native_meeting(&meeting_id);
     state.meeting_active.store(false, Ordering::SeqCst);
     if let Ok(mut live) = state.live_meeting.lock() {
         if live.as_ref().map(|m| m.id == meeting_id).unwrap_or(true) {

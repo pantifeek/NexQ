@@ -266,6 +266,11 @@
     }
   },
   "thinking": {
+    "openWebUiNative": {
+      "label": "Open WebUI Native",
+      "description": "Use one Open WebUI chat per meeting and let the server run its tools.",
+      "help": "Requires a personal API key and a Base URL ending in /api or /api/v1. Open WebUI saves the prompts sent for live answers and the replies."
+    },
     "label": "Thinking",
     "description": "Off answers faster. Not every model supports it; NexQ falls back automatically.",
     "help": "Lets a reasoning model think before it answers. More thinking can give better answers but takes longer and costs more.",

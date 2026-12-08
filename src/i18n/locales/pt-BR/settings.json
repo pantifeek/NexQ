@@ -266,6 +266,11 @@
     }
   },
   "thinking": {
+    "openWebUiNative": {
+      "label": "Open WebUI Native",
+      "description": "Usa um chat do Open WebUI por reunião e executa as ferramentas no servidor.",
+      "help": "Requer uma chave de API pessoal e uma URL base que termine em /api ou /api/v1. O Open WebUI salva as solicitações e respostas da reunião."
+    },
     "label": "Raciocínio",
     "description": "Desativado responde mais rápido. Nem todo modelo aceita; o NexQ volta ao padrão automaticamente.",
     "help": "Deixa um modelo de raciocínio pensar antes de responder. Mais raciocínio pode dar respostas melhores, mas demora mais e custa mais.",

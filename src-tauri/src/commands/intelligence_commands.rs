@@ -1505,6 +1505,11 @@ pub async fn generate_assist(
         cache_name: active_cache_name.clone(),
         enable_web_search,
         request_id: Some(request_id),
+        live_meeting_id: match mode.as_str() {
+            "Assist" | "WhatToSay" | "Shorten" | "FollowUp" | "Recap" | "AskQuestion" =>
+                live_owner(&scope).filter(|id| !id.is_empty()).map(str::to_owned),
+            _ => None,
+        },
         silent: false,
         cancel: Some(cancel_token.clone()),
         thinking: Default::default(),

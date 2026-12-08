@@ -117,6 +117,24 @@ describe("ThinkingSettings", () => {
     expect(container).toBeEmptyDOMElement();
   });
 
+  it("toggles Open WebUI Native on Custom without dropping other request options", async () => {
+    const user = userEvent.setup();
+    useConfigStore.setState({ llmExtraRequestJson: { custom: '{"top_p":0.9}' } });
+    const { rerender } = render(<ThinkingSettings provider="custom" />);
+    const toggle = screen.getByRole("switch", { name: "Open WebUI Native" });
+    await user.click(toggle);
+    expect(toggle).toBeChecked();
+    expect(JSON.parse(useConfigStore.getState().llmExtraRequestJson.custom)).toEqual({
+      top_p: 0.9,
+      nexq_open_webui_native: true,
+    });
+    await user.click(toggle);
+    expect(toggle).not.toBeChecked();
+    expect(JSON.parse(useConfigStore.getState().llmExtraRequestJson.custom)).toEqual({ top_p: 0.9 });
+    rerender(<ThinkingSettings provider="ollama" />);
+    expect(screen.queryByRole("switch", { name: "Open WebUI Native" })).toBeNull();
+  });
+
   it("invalid JSON shows an inline error and is never saved or sent", async () => {
     render(<ThinkingSettings provider="ollama" />);
     await openAdvanced(userEvent.setup());
